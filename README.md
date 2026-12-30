@@ -5,12 +5,12 @@
 ## CPU
 | Bagian | CPU (lokal) |
 | :--- | :--- |
-| **Perangkat** | Intel i7-13650HX (6 P-core + 8 E-core, 20 thread) |
-| **Memori** | 9,6 GiB dialokasikan ke WSL2; RAM fisik [isi] |
-| **Sistem** | WSL2, kernel 6.18.58.1; Windows [isi] |
-| **Python** | 3.12.3, build standar (GIL aktif) |
+| **Perangkat** | Intel i7-13650HX 14 core / 20 thread|
+| **Memori** | 9,6 GiB dialokasikan ke WSL2; |
+| **Sistem** | WSL2, kernel 6.18.58.1; Windows|
+| **Python** | 3.12.3 |
 | **Pustaka** | NumPy 2.5.5, SciPy 1.18.1, Numba 0.68.1, threadpoolctl 3.8.0 |
-| **Daya** | [isi mode daya dan status charger] |
+| **Daya** | [Dalam Kondisi Plugged in] |
 
 
 ## GPU
@@ -27,7 +27,7 @@ isi berkasnya:
 * data\verified\topik_a\dataset_manifest.json
 * data\verified\topik_a\frames_sintetis_N2x128.npz
 * data\verified\topik_a\iq_stream_10M_complex64.npy
-
+Berkas hasil dari 
 **Note: File data mentah tidak dipublikasikan atau ditampilkan disini** 
 
 ## 3. Struktur Repositori
@@ -52,12 +52,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
-## Verifikasi Datashet
-```python download_verified_datasets.py verify --topik A```
-## Uji Kebenaran & Benchmark CPU
+## Verifikasi Datashet dan uji Kebenaran
 ```
-cd ~/topik_a && 
-source .venv/bin/activate 
+python download_verified_datasets.py verify --topik A
+```
+
+## Uji Kebenaran & Benchmark CPU
+
+Dalam Kondisi venv
+```
 python run_all.py
 ```
 Perintah ini secara berurutan menjalankan uji kebenaran (pytest -q tests), benchmark CPU (p = 1, 2, 4, 8), uji deteksi, serta pembuatan grafik di folder results/. Seluruh pengujian lolos dengan galat relatif terbesar sekitar 2×10⁻⁷ (ambang batas < 10⁻⁴).
@@ -71,8 +74,6 @@ Perintah ini secara berurutan menjalankan uji kebenaran (pytest -q tests), bench
 
 ## 5. Pengungkapan Penggunaan AI
 **Pengembangan Kode pada folder dibantun menggunakan Ai (Claude and Gemini) dari scr/, test/, bench/ results/plot.py. Seluruh Hasil seperti angka dan grafik dilakukan secara langsung manual di powershel or wsl2 tidak ada manipulasi data terkait hasilnya.**
-
-
 
 
 
