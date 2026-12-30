@@ -1,4 +1,4 @@
-<img width="1189" height="169" alt="image" src="https://github.com/user-attachments/assets/5b8a3be5-b774-4635-a3cf-1b2682430014" /># Topik A: Akselerasi Pemrosesan Sinyal RF (CPU Multi-Core vs. GPU)
+# Topik A: Akselerasi Pemrosesan Sinyal RF (CPU Multi-Core vs. GPU)
 
 ## 1. Spesifikasi Hardware
 
