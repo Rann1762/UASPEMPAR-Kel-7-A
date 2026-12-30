@@ -63,7 +63,7 @@ Dalam Kondisi venv
 ```
 python run_all.py
 ```
-Perintah ini secara berurutan menjalankan uji kebenaran (pytest -q tests), benchmark CPU (p = 1, 2, 4, 8), uji deteksi, serta pembuatan grafik di folder results/. Seluruh pengujian lolos dengan galat relatif terbesar sekitar 2×10⁻⁷ (ambang batas < 10⁻⁴).
+Perintah ini secara berurutan menjalankan uji kebenaran (pytest -vs tests), benchmark CPU (p = 1, 2, 4, 8), uji deteksi, serta pembuatan grafik di folder results/. Seluruh pengujian lolos dengan galat relatif terbesar sekitar 2×10⁻⁷ (ambang batas < 10⁻⁴).
 
 ## Benchmark GPU (Google Colab T4)
 1. Buka Google Collab
