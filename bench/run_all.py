@@ -3,8 +3,9 @@ import subprocess
 import sys
 
 for cmd in (["download_verified_datasets.py", "verify", "--topik", "A"],
-            ["-m", "pytest", "-q", "tests"],
+            ["-m", "pytest", "-vs", "tests"],
             ["bench/run_cpu.py"],
+            ["bench/run_detect.py"],
             ["bench/plot.py"]):
     print("\n>>>", " ".join(cmd))
     subprocess.run([sys.executable, *cmd], check=True)
