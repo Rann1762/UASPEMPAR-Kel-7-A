@@ -1,1 +1,2 @@
-# UASPEMPAR-Kel-7-A
+Proyek Akhir Pemograman Paralel - Topik A
+
