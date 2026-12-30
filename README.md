@@ -23,12 +23,12 @@
 
 ## 2. Dataset & Verifikasi
 **Folder** : data/download_verified_datasets.py
-Berkas:
+isi berkasnya:
 * data\verified\topik_a\dataset_manifest.json
 * data\verified\topik_a\frames_sintetis_N2x128.npz
 * data\verified\topik_a\iq_stream_10M_complex64.npy
 
-**Note: File data mentah tidak dipublikasikan atau ditampilkan disinin** 
+**Note: File data mentah tidak dipublikasikan atau ditampilkan disini** 
 
 ## 3. Struktur Repositori
 ```
@@ -53,11 +53,11 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 ## Verifikasi Datashet
-python download_verified_datasets.py verify --topik A
+```python download_verified_datasets.py verify --topik A```
 ## Uji Kebenaran & Benchmark CPU
 ```
 cd ~/topik_a && 
-source .venv/bin/activate Note ada venv di commandnya
+source .venv/bin/activate 
 python run_all.py
 ```
 Perintah ini secara berurutan menjalankan uji kebenaran (pytest -q tests), benchmark CPU (p = 1, 2, 4, 8), uji deteksi, serta pembuatan grafik di folder results/. Seluruh pengujian lolos dengan galat relatif terbesar sekitar 2×10⁻⁷ (ambang batas < 10⁻⁴).
@@ -68,6 +68,9 @@ Perintah ini secara berurutan menjalankan uji kebenaran (pytest -q tests), bench
 3. Upload bench/run_gpu.py dan data/verified/topik_a/iq_stream_10M_complex64.npy ke collab panel file
 4. Jalankan !python bench/run_gpu.py
 5. Download gpu_runs.csv dan pindahkan ke results
+
+## 5. Pengungkapan Penggunaan AI
+**Pengembangan Kode pada folder dibantun menggunakan Ai (Claude and Gemini) dari scr/, test/, bench/ results/plot.py. Seluruh Hasil seperti angka dan grafik dilakukan secara langsung manual di powershel or wsl2 tidak ada manipulasi data terkait hasilnya.**
 
 
 
