@@ -77,7 +77,7 @@ Perintah ini secara berurutan menjalankan uji kebenaran (pytest -vs tests), benc
 **Semua pengukuran waktu memakai sinyal sintetis QPSK 10 juta sampel dengan seed tetap. RadioML hanya dipakai sebagai pembanding pada uji deteksi** (iq_stream_10M_complex64.npy)
 atau bisa juga menjalankan satu satu menggunakan 
 ```
-python tests/test_correctness.py
+python tests/test_correctness.py atau pytest -vs tests
 python bench/run_detect.py
 python bench/run_cpu.py
 python results/plot.py
