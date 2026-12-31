@@ -64,14 +64,14 @@ pip install -r requirements.txt
 ```
 ## Verifikasi Datashet dan uji Kebenaran
 ```
-python download_verified_datasets.py verify --topik A
+python data/download_verified_datasets.py verify --topik A
 ```
 ## Uji Deteksi RadioML
 `python bench/run_detect.py --radioml`
 ## Uji Kebenaran & Benchmark CPU
 Dalam Kondisi venv
 ```
-python run_all.py 
+python bench/run_all.py 
 ```
 Perintah ini secara berurutan menjalankan uji kebenaran (pytest -vs tests), benchmark CPU (p = 1, 2, 4, 8), uji deteksi, serta pembuatan grafik di folder results/. Seluruh pengujian lolos dengan galat relatif terbesar sekitar 2×10⁻⁷ (ambang batas < 10⁻⁴).
 **Semua pengukuran waktu memakai sinyal sintetis QPSK 10 juta sampel dengan seed tetap. RadioML hanya dipakai sebagai pembanding pada uji deteksi** (iq_stream_10M_complex64.npy)
