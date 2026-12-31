@@ -19,7 +19,7 @@
 | :--- | :--- |
 | **Perangkat** | Tesla T4, 15 GB |
 | **Sistem** | Driver 580.82.07, CUDA 13.0 |
-| **Pustaka** | CuPy , NumPy  |
+| **Pustaka** | CuPy 14.0.1 , NumPy 2.4.6  |
 
 ## 2. Dataset & Verifikasi
 **Folder** : data/download_verified_datasets.py
@@ -86,8 +86,19 @@ python results/plot.py
 1. Buka Google Collab
 2. Ubah runtime type ke T4 GPU
 3. Upload bench/run_gpu.py dan data/verified/topik_a/iq_stream_10M_complex64.npy ke collab panel file
-4. Jalankan !python bench/run_gpu.py
-5. Download gpu_runs.csv dan pindahkan ke results
+4. Jalankan
+```
+5. from google.colab import drive
+drive.mount('/content/drive')
+!unzip -oq /content/drive/MyDrive/topik_a_colab.zip -d /content/
+%cd /content/topik_a
+!pip install -q threadpoolctl
+!pip install -q cupy-cuda13x
+!python download_verified_datasets.py verify --topik A
+!python bench/run_gpu.py
+!nvidia-smi
+```
+6. Download gpu_runs.csv dan pindahkan ke results
 
 ## 5. Metodologi Pengukuran
 * Jumlah thread BLAS/OpenMP ditetapkan 1, sedangkan paralelisme FFT SciPy diatur melalui parameter `workers=p`.
