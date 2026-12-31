@@ -1,4 +1,4 @@
-"""Pengaturan bersama. WAJIB diimpor sebelum numpy agar thread BLAS/OpenMP terkunci."""
+"""Pengaturan bersama. WAJIB diimpor sebelum numpy agar thread BLAS/OpenMP terkunci"""
 import os
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
