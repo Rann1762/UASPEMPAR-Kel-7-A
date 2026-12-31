@@ -78,6 +78,7 @@ Perintah ini secara berurutan menjalankan uji kebenaran (pytest -vs tests), benc
 atau bisa juga menjalankan satu satu menggunakan 
 ```
 python tests/test_correctness.py
+python bench/run_detect.py
 python bench/run_cpu.py
 python results/plot.py
 ```
