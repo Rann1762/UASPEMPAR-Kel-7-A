@@ -61,10 +61,15 @@ python download_verified_datasets.py verify --topik A
 
 Dalam Kondisi venv
 ```
-python run_all.py
+python run_all.py 
 ```
 Perintah ini secara berurutan menjalankan uji kebenaran (pytest -vs tests), benchmark CPU (p = 1, 2, 4, 8), uji deteksi, serta pembuatan grafik di folder results/. Seluruh pengujian lolos dengan galat relatif terbesar sekitar 2×10⁻⁷ (ambang batas < 10⁻⁴).
-
+atau bisa juga menjalankan satu satu menggunakan 
+```
+python tests/test_correctness.py
+python bench/run_cpu.py
+python results/plot.py
+```
 ## Benchmark GPU (Google Colab T4)
 1. Buka Google Collab
 2. Ubah runtime type ke T4 GPU
