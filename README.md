@@ -74,7 +74,7 @@ Dalam Kondisi venv
 python run_all.py 
 ```
 Perintah ini secara berurutan menjalankan uji kebenaran (pytest -vs tests), benchmark CPU (p = 1, 2, 4, 8), uji deteksi, serta pembuatan grafik di folder results/. Seluruh pengujian lolos dengan galat relatif terbesar sekitar 2×10⁻⁷ (ambang batas < 10⁻⁴).
-**Semua pengukuran waktu memakai sinyal sintetis QPSK 10 juta sampel dengan seed tetap. RadioML hanya dipakai sebagai pembanding pada uji deteksi** (frames_sintetis_N2x128.npz)
+**Semua pengukuran waktu memakai sinyal sintetis QPSK 10 juta sampel dengan seed tetap. RadioML hanya dipakai sebagai pembanding pada uji deteksi** (iq_stream_10M_complex64.npy)
 atau bisa juga menjalankan satu satu menggunakan 
 ```
 python tests/test_correctness.py
