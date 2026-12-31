@@ -23,24 +23,34 @@
 
 ## 2. Dataset & Verifikasi
 **Folder** : data/download_verified_datasets.py
-isi berkasnya:
+Berkas hasil dari `python download_verified_datasets.py freeze --topik A`
+isi berkas **Data sintetis** :
 * data\verified\topik_a\dataset_manifest.json
 * data\verified\topik_a\frames_sintetis_N2x128.npz
 * data\verified\topik_a\iq_stream_10M_complex64.npy
-Berkas hasil dari 
-**Note: File data mentah tidak dipublikasikan atau ditampilkan disini** 
+**DeepSig RadioML 2016.10A** (ditambahkan setelah video):
+  * `RML2016.10a_dict.pkl`, sumber: https://www.deepsig.ai/datasets/* Dipakai hanya untuk uji deteksi, dengan frame SNR 18 dB.
+  * Frame 2×128 dirangkai menjadi aliran sebagai **rangkaian untuk keperluan benchmark**, bukan rekaman kontinu.
+  * Berkas ini tidak tercantum di manifes, sehingga hash-nya tidak diverifikasi.
 
+
+
+**Note: File data mentah tidak dipublikasikan atau ditampilkan disini** 
 ## 3. Struktur Repositori
 ```
-src/rf_ops.py               # Implementasi sekuensial & CPU paralel (SciPy FFT, Numba prange; FRAME_LEN=1024, TEMPLATE_LEN=128)
-tests/test_correctness.py   # Uji kebenaran (galat relatif ternormalisasi < 1e-4)
-bench/run_cpu_bench.py      # Benchmark CPU (p = 1, 2, 4, 8; warm-up + pengulangan)
-bench/colab_gpu.ipynb       # Benchmark GPU CuPy di Google Colab Tesla T4
-bench/plot_results.py       # Skrip pembuat metrik & grafik otomatis
-results/cpu_bench_raw.csv   # Log mentah benchmark CPU
-results/gpu_bench_raw.csv   # Log mentah benchmark GPU Colab T4
-results/summary_scaling_fft_10M.csv # Ringkasan scaling, speedup, efisiensi, dan Karp-Flatt
-results/*.png               # Grafik waktu (log-log) dan kurva S(p) CPU
+src/common.py                 # Pengaturan thread, lokasi data, galat relatif
+src/cpu_kernels.py            # FFT dan korelasi: sekuensial dan CPU paralel
+tests/test_correctness.py     # Uji kebenaran (galat relatif < 1e-4)
+bench/run_all.py              # Satu perintah untuk eksperimen CPU
+bench/run_cpu.py              # Benchmark CPU (p = 1, 2, 4, 8; warm-up + 5 run)
+bench/run_gpu.py              # Benchmark GPU CuPy (Colab T4)
+bench/run_detect.py           # Uji deteksi matched filter
+results/plot.py               # Ringkasan dan grafik
+results/cpu_runs.csv          # Log mentah CPU
+results/gpu_runs.csv          # Log mentah GPU
+results/ringkasan_cpu.csv     # Speedup, efisiensi, Karp-Flatt, Amdahl
+results/ringkasan_gpu.csv     # Median komponen waktu GPU
+results/deteksi_*.csv         # Hasil uji deteksi
 data/download_verified_datasets.py
 pyproject.toml, uv.lock, requirements.txt
 ```
@@ -48,7 +58,7 @@ pyproject.toml, uv.lock, requirements.txt
 ## Setup & Data (WSL2 Ubuntu)
 ```
 cd ~/topik_a
-python3 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -56,14 +66,15 @@ pip install -r requirements.txt
 ```
 python download_verified_datasets.py verify --topik A
 ```
-
+## Uji Deteksi RadioML
+`python bench/run_detect.py --radioml`
 ## Uji Kebenaran & Benchmark CPU
-
 Dalam Kondisi venv
 ```
 python run_all.py 
 ```
 Perintah ini secara berurutan menjalankan uji kebenaran (pytest -vs tests), benchmark CPU (p = 1, 2, 4, 8), uji deteksi, serta pembuatan grafik di folder results/. Seluruh pengujian lolos dengan galat relatif terbesar sekitar 2×10⁻⁷ (ambang batas < 10⁻⁴).
+**Semua pengukuran waktu memakai sinyal sintetis QPSK 10 juta sampel dengan seed tetap. RadioML hanya dipakai sebagai pembanding pada uji deteksi** (frames_sintetis_N2x128.npz)
 atau bisa juga menjalankan satu satu menggunakan 
 ```
 python tests/test_correctness.py
@@ -77,21 +88,26 @@ python results/plot.py
 4. Jalankan !python bench/run_gpu.py
 5. Download gpu_runs.csv dan pindahkan ke results
 
-## 5.Metodologi Pengukuran
-Thread BLAS/OpenMP dikunci ke 1 (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, threadpoolctl). 
-Run ke-0 dipisahkan sebagai warm-up / cold-start (kompilasi Numba JIT, inisialisasi CUDA & plan cuFFT).
-Setiap skenario diulang 5 kali setelah warm-up; seluruh data mentah tersimpan di results/*.csv.
-Perbandingan CPU (lokal) vs. GPU (Colab T4) dilakukan lintas mesin sesuai pengecualian Topik A pada TOR.
+## 5. Metodologi Pengukuran
+* Jumlah thread BLAS/OpenMP ditetapkan 1, sedangkan paralelisme FFT SciPy diatur melalui parameter `workers=p`.
+* Setiap skenario diawali satu kali pemanasan (run ke-0) yang dicatat terpisah, kemudian diulang 5 kali. Hasil disajikan sebagai median dan simpangan baku.
+* Waktu GPU dicatat untuk tiap tahap, yaitu H2D, eksekusi kernel, D2H, dan pembuatan plan, menggunakan CUDA event.
+* Semua pengujian memenuhi kriteria kebenaran, dengan galat relatif maksimum sekitar 3×10⁻⁷ (batas yang diizinkan < 10⁻⁴).
 
 ## 6. Pengungkapan Penggunaan AI
-**Pengembangan Kode pada folder dibantun menggunakan Ai (Claude and Gemini) dari scr/, test/, bench/ results/plot.py. Seluruh Hasil seperti angka dan grafik dilakukan secara langsung manual di powershel or wsl2 tidak ada manipulasi data terkait hasilnya.**
+**Pengembangan Kode pada folder dibantun menggunakan Ai (Claude and Gemini) dari scr/, test/, bench/ results/plot.py. Seluruh Hasil seperti angka dan grafik dilakukan secara langsung manual di wsl2 tidak ada manipulasi data terkait hasilnya.**
 
 
-**Revisi atau Tambahan sesudah bikin Video
-1. Penambahan Kode Pada plot.py untuk mendapatkan grafik tambahan
-2. Penambahan radioml untuk perbandingan data dari RML2016.10a_dict.pkl dengan sintesisnya frames_sintetis_N2x128.npz (Cuman untuk mendeteksinya)
-3. 
+## Revisi atau Tambahan sesudah bikin Video
+1. Menambah uji deteksi dengan frame DeepSig RadioML 2016.10A
+   (`RML2016.10a_dict.pkl`) sebagai pembanding frame sintetis,
+   beserta hasilnya.
+2. Mengubah `results/plot.py` untuk menghasilkan grafik tambahan,
+   menampilkan waktu dalam ms, dan memperbaiki persentase porsi
+   waktu GPU.
 
+Benchmark CPU dan GPU tidak dijalankan ulang; data CSV waktu
+eksekusi tetap sama.
 
 
 
