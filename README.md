@@ -72,8 +72,20 @@ Perintah ini secara berurutan menjalankan uji kebenaran (pytest -vs tests), benc
 4. Jalankan !python bench/run_gpu.py
 5. Download gpu_runs.csv dan pindahkan ke results
 
-## 5. Pengungkapan Penggunaan AI
+## 5.Metodologi Pengukuran
+Thread BLAS/OpenMP dikunci ke 1 (OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, threadpoolctl). 
+Run ke-0 dipisahkan sebagai warm-up / cold-start (kompilasi Numba JIT, inisialisasi CUDA & plan cuFFT).
+Setiap skenario diulang 5 kali setelah warm-up; seluruh data mentah tersimpan di results/*.csv.
+Perbandingan CPU (lokal) vs. GPU (Colab T4) dilakukan lintas mesin sesuai pengecualian Topik A pada TOR.
+
+## 6. Pengungkapan Penggunaan AI
 **Pengembangan Kode pada folder dibantun menggunakan Ai (Claude and Gemini) dari scr/, test/, bench/ results/plot.py. Seluruh Hasil seperti angka dan grafik dilakukan secara langsung manual di powershel or wsl2 tidak ada manipulasi data terkait hasilnya.**
+
+
+**Revisi atau Tambahan sesudah bikin Video
+1. Penambahan Kode Pada plot.py untuk mendapatkan grafik tambahan
+2. Penambahan radioml untuk perbandingan data dari RML2016.10a_dict.pkl dengan sintesisnya frames_sintetis_N2x128.npz (Cuman untuk mendeteksinya)
+3. 
 
 
 
