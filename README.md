@@ -29,7 +29,8 @@ isi berkas **Data sintetis** :
 * data\verified\topik_a\frames_sintetis_N2x128.npz
 * data\verified\topik_a\iq_stream_10M_complex64.npy
 **DeepSig RadioML 2016.10A** (ditambahkan setelah video):
-  * `RML2016.10a_dict.pkl`, sumber: https://www.deepsig.ai/datasets/* Dipakai hanya untuk uji deteksi, dengan frame SNR 18 dB.
+  * `RML2016.10a_dict.pkl`, sumber: https://www.deepsig.ai/datasets/
+  *  Dipakai hanya untuk uji deteksi, dengan frame SNR 18 dB.
   * Frame 2×128 dirangkai menjadi aliran sebagai **rangkaian untuk keperluan benchmark**, bukan rekaman kontinu.
   * Berkas ini tidak tercantum di manifes, sehingga hash-nya tidak diverifikasi.
 
@@ -50,7 +51,7 @@ results/cpu_runs.csv          # Log mentah CPU
 results/gpu_runs.csv          # Log mentah GPU
 results/ringkasan_cpu.csv     # Speedup, efisiensi, Karp-Flatt, Amdahl
 results/ringkasan_gpu.csv     # Median komponen waktu GPU
-results/deteksi_*.csv         # Hasil uji deteksi
+results/deteksi.csv          # Hasil uji deteksi
 data/download_verified_datasets.py
 pyproject.toml, uv.lock, requirements.txt
 ```
@@ -62,7 +63,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
-## Verifikasi Datashet dan uji Kebenaran
+## Verifikasi Dataset dan uji Kebenaran
 ```
 python data/download_verified_datasets.py verify --topik A
 ```
@@ -83,31 +84,31 @@ python bench/run_cpu.py
 python results/plot.py
 ```
 ## Benchmark GPU (Google Colab T4)
-1. Buka Google Collab
+1. Buka Google Colab
 2. Ubah runtime type ke T4 GPU
-3. Upload bench/run_gpu.py dan data/verified/topik_a/iq_stream_10M_complex64.npy ke collab panel file
+3. Pastikan `topik_a_colab.zip` sudah ada di Google Drive (`MyDrive/topik_a_colab.zip`). atau diubah ke folder sendiri dengan mengubah kode untuk lokasi folder/zip
 4. Jalankan
 ```
-5. from google.colab import drive
+from google.colab import drive
 drive.mount('/content/drive')
 !unzip -oq /content/drive/MyDrive/topik_a_colab.zip -d /content/
 %cd /content/topik_a
 !pip install -q threadpoolctl
 !pip install -q cupy-cuda13x
-!python download_verified_datasets.py verify --topik A
+!python data/download_verified_datasets.py verify --topik A
 !python bench/run_gpu.py
 !nvidia-smi
 ```
-6. Download gpu_runs.csv dan pindahkan ke results
+5. Download gpu_runs.csv dan pindahkan ke results
 
 ## 5. Metodologi Pengukuran
 * Jumlah thread BLAS/OpenMP ditetapkan 1, sedangkan paralelisme FFT SciPy diatur melalui parameter `workers=p`.
 * Setiap skenario diawali satu kali pemanasan (run ke-0) yang dicatat terpisah, kemudian diulang 5 kali. Hasil disajikan sebagai median dan simpangan baku.
 * Waktu GPU dicatat untuk tiap tahap, yaitu H2D, eksekusi kernel, D2H, dan pembuatan plan, menggunakan CUDA event.
-* Semua pengujian memenuhi kriteria kebenaran, dengan galat relatif maksimum sekitar 3×10⁻⁷ (batas yang diizinkan < 10⁻⁴).
+* Semua pengujian memenuhi kriteria kebenaran, dengan galat relatif maksimum sekitar 2×10⁻⁷ (batas yang diizinkan < 10⁻⁴).
 
 ## 6. Pengungkapan Penggunaan AI
-**Pengembangan Kode pada folder dibantun menggunakan Ai (Claude and Gemini) dari scr/, test/, bench/ results/plot.py. Seluruh Hasil seperti angka dan grafik dilakukan secara langsung manual di wsl2 tidak ada manipulasi data terkait hasilnya.**
+**Pengembangan Kode pada folder dibantu menggunakan AI (Claude and Gemini) dari src/, tests/, bench/, results/plot.py. Seluruh Hasil seperti angka dan grafik dilakukan secara langsung manual di wsl2 tidak ada manipulasi data terkait hasilnya.**
 
 
 ## Revisi atau Tambahan sesudah bikin Video
