@@ -6,6 +6,6 @@ for cmd in (["download_verified_datasets.py", "verify", "--topik", "A"],
             ["-m", "pytest", "-vs", "tests"],
             ["bench/run_cpu.py"],
             ["bench/run_detect.py"],
-            ["bench/plot.py"]):
+            ["results/plot.py"]):
     print("\n>>>", " ".join(cmd))
     subprocess.run([sys.executable, *cmd], check=True)
