@@ -1,4 +1,4 @@
-"""Kernel CPU: sekuensial (baseline absolut) dan paralel."""
+"""Kernel CPU: sekuensial (baseline absolut) dan paralel"""
 import common  # noqa: F401  (kunci thread dulu)
 import numpy as np
 import scipy.fft
