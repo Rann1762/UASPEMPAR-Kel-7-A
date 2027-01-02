@@ -2,12 +2,12 @@
 
 ## 1. Anggota Tim & Pembagian Tugas
 
-| No | Nama | NIM | Peran & Kontribusi Utama | 
-| :--- | :--- | :--- | :--- | 
-| 1 | Daniel Able Slamet Sihombing | 2411513005 | Implementasi kode benchmark GPU (`bench/run_gpu.py`) & penyusunan draf paper IEEE | 
-| 2 | Khalid Randhika Martsy | 2411513011 | Implementasi modul inti & kernel CPU (`src/common.py`, `src/cpu_kernels.py`) & penyusunan draf paper IEEE | 
-| 3 | Rafly Athallah Ridya | 2411513015 | Implementasi kode benchmark CPU (`bench/run_cpu.py`), uji kebenaran (`tests/test_correctness.py`), & pembuatan slide presentasi (PPT) | 
-| 4 | Qidran Faiq | 2411513035 | Pembuatan skrip visualisasi & ringkasan (`results/plot.py`), setup lingkungan & instalasi dependensi (`requirements.txt`), pengelolaan & verifikasi dataset (`data/download_verified_datasets.py`), eksekusi uji deteksi (`bench/run_detect.py`) serta seluruh skrip pengujian/benchmark di laptop lokal, & penyusunan draf paper IEEE | 
+| No | Nama | Peran & Kontribusi Utama | 
+| :--- | :--- | :--- | 
+| 1 | Daniel Able Slamet Sihombing | Implementasi kode benchmark GPU (`bench/run_gpu.py`) & penyusunan draf paper IEEE | 
+| 2 | Khalid Randhika Martsy | Implementasi modul inti & kernel CPU (`src/common.py`, `src/cpu_kernels.py`) & penyusunan draf paper IEEE | 
+| 3 | Rafly Athallah Ridya | Implementasi kode benchmark CPU (`bench/run_cpu.py`), uji kebenaran (`tests/test_correctness.py`), & pembuatan slide presentasi (PPT) | 
+| 4 | Qidran Faiq | Pembuatan skrip visualisasi & ringkasan (`results/plot.py`), setup lingkungan & instalasi dependensi (`requirements.txt`), pengelolaan & verifikasi dataset (`data/download_verified_datasets.py`), eksekusi uji deteksi (`bench/run_detect.py`) serta seluruh skrip pengujian/benchmark di laptop lokal, & penyusunan draf paper IEEE | 
 
 > **Catatan Riwayat Commit & Lingkungan Pengujian:**
 > Meskipun setiap anggota memiliki pembagian tugas teknis yang berbeda, seluruh anggota memahami alur kerja serta keseluruhan kode dan hasil eksperimen. Pada tahap pengujian awal dan integrasi repositori, seluruh instalasi dependensi (`requirements.txt`), verifikasi dataset (`data/download_verified_datasets.py`), uji deteksi (`bench/run_detect.py`), dan eksekusi eksperimen CPU dijalankan terpusat pada satu laptop lokal (milik Qidran Faiq) agar pengukuran *baseline*, *Speedup* $S(p)$, dan *Efficiency* $E(p)$ konsisten serta bebas bias perbedaan spesifikasi perangkat keras—sehingga sebagian besar *push* awal dilakukan melalui satu akun. Namun, proses pengambilan hasil akhir yang digunakan untuk draf paper, presentasi (PPT), dan demo dilakukan secara bersama-sama.
